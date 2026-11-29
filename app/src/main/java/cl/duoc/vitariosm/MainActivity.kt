@@ -3,31 +3,25 @@ package cl.duoc.vitariosm
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cl.duoc.vitariosm.ui.screens.*
 import cl.duoc.vitariosm.ui.theme.*
 import cl.duoc.vitariosm.viewmodel.*
-import androidx.compose.foundation.Image
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,12 +32,14 @@ class MainActivity : ComponentActivity() {
                 val checkInVM: CheckInViewModel = viewModel()
                 val citasVM: CitasViewModel = viewModel()
                 val recursosVM: RecursosViewModel = viewModel()
+                val consejoVM: ConsejoViewModel = viewModel()
 
                 VitariosAppCompleta(
                     usuarioVM = usuarioVM,
                     checkInVM = checkInVM,
                     citasVM = citasVM,
-                    recursosVM = recursosVM
+                    recursosVM = recursosVM,
+                    consejoVM = consejoVM
                 )
             }
         }
@@ -55,13 +51,15 @@ fun VitariosAppCompleta(
     usuarioVM: UsuarioCrisisViewModel,
     checkInVM: CheckInViewModel,
     citasVM: CitasViewModel,
-    recursosVM: RecursosViewModel
+    recursosVM: RecursosViewModel,
+    consejoVM: ConsejoViewModel
 ) {
     val usuario by usuarioVM.usuario.collectAsState()
     val alertaCrisis by usuarioVM.alertaCrisisActiva.collectAsState()
     val checkIns by checkInVM.checkIns.collectAsState()
     val citas by citasVM.citas.collectAsState()
     val recursos by recursosVM.recursos.collectAsState()
+    val consejo by consejoVM.consejo.collectAsState()
 
     var pantallaActual by remember { mutableStateOf("HOME") }
     var proximoPaso by remember { mutableStateOf("Realizar tu check-in emocional rápido de hoy") }
@@ -101,7 +99,6 @@ fun VitariosAppCompleta(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    // Logotipo oficial como pieza gráfica cerrada (sin textos reconstruidos ni recortes)
                     Image(
                         painter = painterResource(id = R.drawable.logo_vitairos),
                         contentDescription = "Logotipo oficial VITAIROS-M",
@@ -112,7 +109,6 @@ fun VitariosAppCompleta(
                         alignment = Alignment.CenterStart
                     )
 
-                    // Acciones: Ayuda urgente + Botón Logout (Cerrar sesión)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         FilledTonalButton(
                             onClick = { usuarioVM.activarAlertaManual() },
@@ -167,6 +163,8 @@ fun VitariosAppCompleta(
                     ultimoCheckIn = checkIns.firstOrNull(),
                     proximaCita = citas.firstOrNull { it.status != "Cancelada" },
                     proximoPaso = proximoPaso,
+                    consejo = consejo,
+                    onOtroConsejo = { consejoVM.pedirConsejo() },
                     onIrCheckIn = { pantallaActual = "CHECKIN" },
                     onIrChat = { pantallaActual = "CHAT" },
                     onIrCitas = { pantallaActual = "CITAS" },

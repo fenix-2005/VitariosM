@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 
 object ConexionRetrofit {
 
-    private const val URL_SPRING = "http://10.0.2.2:8080/api/v1/"
+    private const val URL_SPRING = "http://127.0.0.1:8080/api/v1/"
     private const val URL_EXTERNA = "https://api.adviceslip.com/"
 
     private val logging = HttpLoggingInterceptor().apply {
