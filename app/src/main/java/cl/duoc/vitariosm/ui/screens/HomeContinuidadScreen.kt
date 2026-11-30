@@ -30,7 +30,9 @@ fun HomeContinuidadScreen(
     onIrCheckIn: () -> Unit,
     onIrChat: () -> Unit,
     onIrCitas: () -> Unit,
-    onCambiarVistaProfesional: () -> Unit
+    onCambiarVistaProfesional: () -> Unit,
+    consejo: String,
+    onOtroConsejo: () -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -46,6 +48,27 @@ fun HomeContinuidadScreen(
                     Text("Hola, ${usuario.alias}", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Navy)
                 }
 
+            }
+        }
+
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = FondoSecundario),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Consejo del día", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = AzulDigital)
+                        TextButton(onClick = onOtroConsejo) {
+                            Text("Cambiar", fontSize = 11.sp)
+                        }
+                    }
+                    Text(consejo, fontSize = 14.sp, color = Navy)
+                }
             }
         }
 

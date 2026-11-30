@@ -1,21 +1,42 @@
 package cl.duoc.vitariosm.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cl.duoc.vitariosm.data.VitariosDatabase
 import cl.duoc.vitariosm.model.Recoradatorio
-import kotlinx.coroutines.flow.SharingStarted
+import cl.duoc.vitariosm.repository.RepoCheckIn
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
-class CheckInViewModel(application: Application) : AndroidViewModel(application) {
+class CheckInViewModel(
+    private val repo: RepoCheckIn = RepoCheckIn()
+) : ViewModel() {
 
-    private val dao = VitariosDatabase.getDatabase(application).vitariosDao()
+    private val _checkIns = MutableStateFlow<List<Recoradatorio>>(emptyList())
+    val checkIns: StateFlow<List<Recoradatorio>> = _checkIns.asStateFlow()
 
-    val checkIns: StateFlow<List<Recoradatorio>> = dao.obtenerRecordatoriosCheckIn()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error.asStateFlow()
+
+    init {
+        cargarLista()
+    }
+
+    fun cargarLista() {
+        viewModelScope.launch {
+            try {
+                _error.value = null
+                _checkIns.value = repo.listar()
+            } catch (e: IOException) {
+                _error.value = "Sin conexion al servidor"
+            } catch (e: HttpException) {
+                _error.value = "Error HTTP: ${e.code()}"
+            }
+        }
+    }
 
     fun guardarCheckIn(
         moodLevel: String?,
@@ -25,35 +46,52 @@ class CheckInViewModel(application: Application) : AndroidViewModel(application)
         note: String
     ) {
         viewModelScope.launch {
-            val nuevo = Recoradatorio(
-                timestamp = System.currentTimeMillis(),
-                updatedAt = null,
-                moodLevel = moodLevel ?: "3 · Estable",
-                category = category ?: "Estudios/Académico",
-                emotionTags = emotionTags,
-                energyLevel = energyLevel,
-                note = note,
-                syncStatus = "Datos respaldados"
-            )
-            dao.insertarRecordatorioCheckIn(nuevo)
+            try {
+                val nuevo = Recoradatorio(
+                    timestamp = System.currentTimeMillis(),
+                    updatedAt = null,
+                    moodLevel = moodLevel ?: "3 · Estable",
+                    category = category ?: "Estudios/Académico",
+                    emotionTags = emotionTags,
+                    energyLevel = energyLevel,
+                    note = note,
+                    syncStatus = "Sincronizado"
+                )
+                val creado = repo.guardar(nuevo)
+                _checkIns.value = listOf(creado) + _checkIns.value
+                _error.value = null
+            } catch (e: Exception) {
+                _error.value = "Error al guardar"
+            }
         }
     }
 
     fun editarCheckIn(item: Recoradatorio, nuevoMood: String?, nuevaNota: String) {
         viewModelScope.launch {
-            dao.actualizarRecordatorioCheckIn(
-                item.copy(
+            try {
+                val editado = item.copy(
                     moodLevel = nuevoMood,
                     note = nuevaNota,
                     updatedAt = System.currentTimeMillis()
                 )
-            )
+                val actualizado = repo.actualizar(editado)
+                _checkIns.value = _checkIns.value.map {
+                    if (it.id == actualizado.id) actualizado else it
+                }
+            } catch (e: Exception) {
+                _error.value = "Error al editar"
+            }
         }
     }
 
     fun eliminarCheckIn(item: Recoradatorio) {
         viewModelScope.launch {
-            dao.eliminarRecordatorioCheckIn(item)
+            try {
+                repo.borrar(item.id)
+                _checkIns.value = _checkIns.value.filter { it.id != item.id }
+            } catch (e: Exception) {
+                _error.value = "Error al eliminar"
+            }
         }
     }
 }
