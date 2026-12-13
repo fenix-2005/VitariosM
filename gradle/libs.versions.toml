@@ -10,7 +10,7 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 room = "2.8.5"
 ksp = "2.3.12"
-navigationCompose = "2.8.5"  # Para navegar entre las 5 pantallas del MVP
+navigationCompose = "2.8.5"
 gson = "2.11.0"
 roomKtx = "2.6.1"
 roomRuntime = "2.6.1"
@@ -25,9 +25,6 @@ junitJupiter = "5.13.4"
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
-androidx-room-compiler-v261 = { module = "androidx.room:room-compiler", version.ref = "roomVersion" }
-androidx-room-ktx-v261 = { module = "androidx.room:room-ktx", version.ref = "roomKtx" }
-androidx-room-runtime-v261 = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
