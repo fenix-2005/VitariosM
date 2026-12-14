@@ -53,7 +53,7 @@ El proyecto está configurado para ejecutarse en cualquier equipo sin comandos d
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [URL_DE_TU_REPOSITORIO]
+   git clone https://github.com/fenix-2005/VitariosM
    ```
 
 2. **Ejecutar el backend (Spring Boot + SQLite):**
