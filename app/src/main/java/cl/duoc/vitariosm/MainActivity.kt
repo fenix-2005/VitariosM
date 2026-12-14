@@ -125,6 +125,13 @@ fun VitariosAppCompleta(
                             Spacer(Modifier.width(4.dp))
                             Text("Ayuda", color = Color(0xFFB00020), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
+                        IconButton(onClick = { pantallaActual = "PERFIL" }) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Abrir perfil de usuario",
+                                tint = if (pantallaActual == "PERFIL") AzulDigital else Gris
+                            )
+                        }
                         IconButton(
                             onClick = {
                                 usuarioVM.cerrarSesion()
@@ -206,6 +213,13 @@ fun VitariosAppCompleta(
                     onActualizarEstadoCita = { cita, nuevoEstado -> citasVM.cambiarEstadoCita(cita, nuevoEstado) },
                     onVolverModoUsuario = { pantallaActual = "HOME" },
                     onCerrarSesion = { usuarioVM.cerrarSesion() }
+                )
+                "PERFIL" -> PerfilScreen(
+                    usuario = usuario!!,
+                    usuarioVM = usuarioVM,
+                    onVolver = {
+                        pantallaActual = if (usuario?.rol == "PROFESIONAL") "PROFESIONAL_DEMO" else "HOME"
+                    }
                 )
             }
         }
