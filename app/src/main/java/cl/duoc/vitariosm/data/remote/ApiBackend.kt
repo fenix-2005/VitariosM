@@ -2,6 +2,7 @@ package cl.duoc.vitariosm.data.remote
 
 import cl.duoc.vitariosm.model.Citas
 import cl.duoc.vitariosm.model.Recoradatorio
+import cl.duoc.vitariosm.model.Usuario
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -11,6 +12,15 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface ApiBackend {
+
+    @GET("usuarios")
+    suspend fun getUsuarios(): List<Usuario>
+
+    @POST("usuarios")
+    suspend fun postUsuario(@Body usuario: Usuario): Usuario
+
+    @PUT("usuarios/{id}")
+    suspend fun putUsuario(@Path("id") id: Int, @Body usuario: Usuario): Usuario
 
     @GET("checkins")
     suspend fun getCheckIns(): List<Recoradatorio>
