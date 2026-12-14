@@ -7,6 +7,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -139,7 +141,7 @@ fun VitariosAppCompleta(
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Logout,
+                                imageVector = Icons.AutoMirrored.Filled.Logout,
                                 contentDescription = "Cerrar sesión y volver al Onboarding",
                                 tint = Gris
                             )
@@ -158,7 +160,7 @@ fun VitariosAppCompleta(
                     NavigationBarItem(selected = pantallaActual == "CHECKIN", onClick = { pantallaActual = "CHECKIN" }, icon = { Icon(Icons.Default.FavoriteBorder, null) }, label = { Text("Bitácora", fontSize = 10.sp) })
                     NavigationBarItem(selected = pantallaActual == "CHAT", onClick = { pantallaActual = "CHAT" }, icon = { Icon(Icons.Default.ChatBubbleOutline, null) }, label = { Text("Chat", fontSize = 10.sp) })
                     NavigationBarItem(selected = pantallaActual == "CITAS", onClick = { pantallaActual = "CITAS" }, icon = { Icon(Icons.Default.CalendarMonth, null) }, label = { Text("Citas", fontSize = 10.sp) })
-                    NavigationBarItem(selected = pantallaActual == "RECURSOS", onClick = { pantallaActual = "RECURSOS" }, icon = { Icon(Icons.Default.MenuBook, null) }, label = { Text("Recursos", fontSize = 10.sp) })
+                    NavigationBarItem(selected = pantallaActual == "RECURSOS", onClick = { pantallaActual = "RECURSOS" }, icon = { Icon(Icons.AutoMirrored.Filled.MenuBook, null) }, label = { Text("Recursos", fontSize = 10.sp) })
                 }
             }
         }

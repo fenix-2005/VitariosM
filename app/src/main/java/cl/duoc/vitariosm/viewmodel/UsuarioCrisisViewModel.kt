@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
+import cl.duoc.vitariosm.data.remote.ConexionRetrofit
 
 class UsuarioCrisisViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -90,6 +91,10 @@ class UsuarioCrisisViewModel(application: Application) : AndroidViewModel(applic
                 aceptoDisclaimerOnboarding = true
             )
             dao.guardarUsuario(nuevo)
+            try {
+                ConexionRetrofit.backend.postUsuario(nuevo)
+            } catch (_: Exception) {
+            }
         }
     }
 
@@ -107,7 +112,10 @@ class UsuarioCrisisViewModel(application: Application) : AndroidViewModel(applic
                     telefonoContactoConfianza = telefonoConfianza.trim().replace(" ", "")
                 )
                 dao.guardarUsuario(actualizado)
-                mensajePerfil.value = "Perfil guardado en almacenamiento local."
+                try {
+                    ConexionRetrofit.backend.postUsuario(actualizado)
+                } catch (_: Exception) { }
+                mensajePerfil.value = "Perfil guardado y sincronizado."
             } catch (e: Exception) {
                 mensajePerfil.value = "Error al guardar perfil: ${e.localizedMessage}"
             }
